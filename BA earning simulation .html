@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA PRO EARNING CALCULATOR</title>
+    <style>
+        :root { --primary: #003366; --accent: #FF8C00; --success: #25D366; --bg: #f4f7f9; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 15px; margin: 0; }
+        .card { background: white; width: 100%; max-width: 500px; padding: 20px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 2px solid var(--primary); }
+        h2 { text-align: center; color: var(--primary); font-size: 22px; margin-bottom: 20px; text-transform: uppercase; border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        .section { background: #fffcf9; padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #ffe0b2; border-left: 6px solid var(--accent); }
+        .section-title { font-size: 13px; font-weight: bold; color: var(--primary); margin-bottom: 12px; display: block; text-transform: uppercase; }
+        .input-group { margin-bottom: 10px; }
+        label { display: block; font-size: 11px; font-weight: 700; color: #555; margin-bottom: 4px; text-transform: uppercase; }
+        select, input { width: 100%; padding: 10px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box; }
+        select:focus, input:focus { border-color: var(--accent); outline: none; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .total-box { background: var(--primary); color: white; padding: 20px; border-radius: 15px; text-align: center; margin-top: 15px; box-shadow: 0 4px 15px rgba(0,51,102,0.3); }
+        #total-income { font-size: 32px; font-weight: 800; display: block; color: var(--accent); }
+        .whatsapp-btn { background: var(--success); color: white; border: none; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; display: block; text-decoration: none; text-align: center; transition: 0.3s; }
+        .sub-total { font-size: 12px; color: var(--primary); font-weight: bold; margin-top: 8px; text-align: right; background: #eef2f6; padding: 4px 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>BA PRO CALCULATOR</h2>
+
+    <div class="section">
+        <span class="section-title">1. Fixed Payout & Consistency</span>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>Designation</label>
+                <select id="bda" onchange="calc()">
+                    <option value="4051">BA</option>
+                    <option value="6500">SBA</option>
+                    <option value="9000">CBA</option>
+                    <option value="12500">Partner</option>
+                    <option value="15000">Senior Partner</option>
+                    <option value="16500">Executive Partner</option>
+                    <option value="17500">Managing Partner</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Consistency Bonus</label>
+                <select id="cb" onchange="calc()">
+                    <option value="0">0</option>
+                    <option value="10000">10k</option>
+                    <option value="20000">20k</option>
+                    <option value="40000">40k</option>
+                    <option value="50000">50k</option>
+                    <option value="80000">80k</option>
+                    <option value="200000">2L</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">2. Direct Team (MPB)</span>
+        <div class="input-group">
+            <label>Direct WRP</label>
+            <input type="number" id="wrp" placeholder="WRP Amount" oninput="calc()">
+        </div>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>Active Advisors</label>
+                <select id="active" onchange="calc()">
+                    <option value="0">0-1 Active</option>
+                    <option value="1">2 Active</option>
+                    <option value="2">3+ Active</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Comm %</label>
+                <input type="number" id="comm" value="38" oninput="calc()">
+            </div>
+        </div>
+        <div class="sub-total">Direct MPB: ₹ <span id="direct_res">0</span></div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">3. Indirect (L1, L2, L3)</span>
+        <div class="grid-2">
+            <div class="input-group"><label>L1 WRP</label><input type="number" id="l1" oninput="calc()"></div>
+            <div class="input-group"><label>L2 WRP</label><input type="number" id="l2" oninput="calc()"></div>
+        </div>
+        <div class="input-group"><label>L3 WRP</label><input type="number" id="l3" oninput="calc()"></div>
+        <div class="sub-total">Indirect Total: ₹ <span id="indirect_res">0</span></div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">4. Distribution Building Bonus</span>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>M0 - M6 Active</label>
+                <input type="number" id="m0m6" placeholder="Qty" oninput="calc()">
+            </div>
+            <div class="input-group">
+                <label>M6 + Active</label>
+                <input type="number" id="m6plus" placeholder="Qty" oninput="calc()">
+            </div>
+        </div>
+        <div class="sub-total">DBB Total: ₹ <span id="dbb_res">0</span></div>
+    </div>
+
+    <div class="total-box">
+        <div style="font-size: 14px; opacity: 0.9;">Net Monthly Earning</div>
+        <span id="total-income">₹ 0</span>
+    </div>
+
+    <button onclick="share()" class="whatsapp-btn">WhatsApp Result</button>
+</div>
+
+<script>
+    const d_slabs = [ [0.25,0.30,0.35],[0.35,0.40,0.45],[0.40,0.50,0.55],[0.50,0.60,0.65],[0.55,0.65,0.70],[0.70,0.85,0.90] ];
+    
+    function calc() {
+        let bda = parseFloat(document.getElementById('bda').value) || 0;
+        let wrp = parseFloat(document.getElementById('wrp').value) || 0;
+        let active = parseInt(document.getElementById('active').value);
+        let comm = (parseFloat(document.getElementById('comm').value) || 0) / 100;
+        let cb = parseFloat(document.getElementById('cb').value) || 0;
+
+        // DBB Calculation (7500 for A, 5000 for B)
+        let m0m6_qty = parseFloat(document.getElementById('m0m6').value) || 0;
+        let m6plus_qty = parseFloat(document.getElementById('m6plus').value) || 0;
+        let dbb_total = (m0m6_qty * 7500) + (m6plus_qty * 5000);
+        document.getElementById('dbb_res').innerText = Math.round(dbb_total).toLocaleString('en-IN');
+
+        // Direct MPB
+        let f = 0;
+        if(wrp >= 30000 && wrp < 100000) f = d_slabs[0][active];
+        else if(wrp >= 100000 && wrp < 250000) f = d_slabs[1][active];
+        else if(wrp >= 250000 && wrp < 500000) f = d_slabs[2][active];
+        else if(wrp >= 500000 && wrp < 750000) f = d_slabs[3][active];
+        else if(wrp >= 750000 && wrp < 1000000) f = d_slabs[4][active];
+        else if(wrp >= 1000000) f = d_slabs[5][active];
+        let d_mpb = (wrp * comm) * f;
+        document.getElementById('direct_res').innerText = Math.round(d_mpb).toLocaleString('en-IN');
+
+        // Indirect MPB
+        let l1 = (parseFloat(document.getElementById('l1').value) || 0) * comm * 0.20;
+        let l2 = (parseFloat(document.getElementById('l2').value) || 0) * comm * 0.10;
+        let l3 = (parseFloat(document.getElementById('l3').value) || 0) * comm * 0.06;
+        let ind_total = l1 + l2 + l3;
+        document.getElementById('indirect_res').innerText = Math.round(ind_total).toLocaleString('en-IN');
+
+        // Final Grand Total
+        let grand_total = bda + cb + d_mpb + ind_total + dbb_total;
+        document.getElementById('total-income').innerText = "₹ " + Math.round(grand_total).toLocaleString('en-IN');
+    }
+
+    function share() {
+        let t = document.getElementById('total-income').innerText;
+        let msg = "*BA PRO Earning Report*%0A%0A" + 
+                  "Direct MPB: ₹ " + document.getElementById('direct_res').innerText + "%0A" +
+                  "Indirect MPB: ₹ " + document.getElementById('indirect_res').innerText + "%0A" +
+                  "Build Bonus: ₹ " + document.getElementById('dbb_res').innerText + "%0A%0A" +
+                  "*Total Monthly: " + t + "*%0A%0A" + "Calculated via: " + window.location.href;
+        window.open("https://api.whatsapp.com/send?text=" + msg);
+    }
+</script>
+</body>
+</html>
